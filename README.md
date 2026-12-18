@@ -210,10 +210,21 @@ Dans `salons/<slug>/config.ts`, modifiez simplement `theme.preset` :
 
 Le dossier généré dans `dist/<slug>/` est 100 % statique et autonome (`base: "./"`). Il fonctionne aussi bien à la racine d'un domaine que dans un sous-dossier.
 
-- **Vercel** : `npx vercel dist/<slug> --prod`
+- **Vercel (multi-salons automatique via Git)** : `npm run build` (sans `SALON`) ou `npm run build:all` compile automatiquement tous les dossiers `salons/<slug>/` dans `dist/<slug>/` et génère un portail racine `dist/index.html` (`noindex`). Le fichier `vercel.json` active `trailingSlash: true` pour garantir le bon chargement des assets relatifs sur `https://<domaine>/<slug>/`.
+- **Vercel (un seul salon client)** : `SALON=<slug> npm run build` puis `npx vercel dist/<slug> --prod`
 - **Netlify** : glisser-déposer `dist/<slug>/` sur Netlify Drop ou `npx netlify deploy --prod --dir=dist/<slug>`
 - **Cloudflare Pages** : `npx wrangler pages deploy dist/<slug>`
 - **Hébergement mutualisé (FTP/SFTP)** : copier directement le contenu de `dist/<slug>/` dans le dossier cible.
 
 > N'oubliez pas de passer `seo.noindex` à `false` dans `config.ts` avant de reconstruire pour la mise en production finale d'un client.
+
+---
+
+## Campagne d'outreach automatisée (20 prospects)
+
+```bash
+npm run outreach
+```
+
+Lit `prospection/prospects-paris-idf.json` et génère `prospection/outreach-20.json`, `prospection/outreach-20.csv` et `prospection/gmail-apps-script.gs` (prêt à coller dans `script.google.com`). Options via variables d'environnement : `SENDER_NAME="Ulrich"`, `SENDER_PHONE="06..."`, `DEMO_BASE_URL="https://demo.magbonde.site"`.
 

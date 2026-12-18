@@ -67,7 +67,9 @@ export function formatBookingSummaryText(
     lines.push(`Durée estimée : ${durationStr}`);
   }
   lines.push(`Coiffeur·se : ${payload.stylistName}`);
-  lines.push(`Créneau souhaité : ${payload.dateLabel} à ${timeFormatted}`);
+  if (payload.dateLabel && payload.timeSlot) {
+    lines.push(`Créneau souhaité : ${payload.dateLabel} à ${timeFormatted}`);
+  }
   lines.push('');
   lines.push(`Nom : ${payload.customer.name}`);
   lines.push(`Téléphone : ${payload.customer.phone}`);
@@ -144,7 +146,9 @@ const staticBookingAdapter: BookingAdapter = {
       }
 
       const recipient = config.contact.email || '';
-      const subject = `Demande de rendez-vous — ${payload.customer.name} (${payload.dateLabel})`;
+      const subject = payload.dateLabel
+        ? `Demande de rendez-vous — ${payload.customer.name} (${payload.dateLabel})`
+        : `Demande de rendez-vous — ${payload.customer.name}`;
       const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
 
       return {

@@ -40,21 +40,6 @@ export function BookingSection() {
   const hasServices = config.services.some((cat) => cat.items.length > 0);
   const hasTeam = config.sections.team && config.team.length > 0;
 
-  const activeSteps = useMemo<StepKey[]>(() => {
-    const list: StepKey[] = [];
-    if (hasServices) list.push('services');
-    if (hasTeam) list.push('stylist');
-    list.push('datetime', 'details');
-    return list;
-  }, [hasServices, hasTeam]);
-
-  const [stepIndex, setStepIndex] = useState(0);
-  const currentStep = activeSteps[Math.min(stepIndex, activeSteps.length - 1)];
-
-  const [selectedStylist, setSelectedStylist] = useState<string>(
-    labels.booking.anyStylistTitle,
-  );
-
   const bookingDays = useMemo(
     () =>
       getUpcomingBookingDays(
@@ -69,6 +54,27 @@ export function BookingSection() {
       config.booking.leadTimeHours,
       config.booking.slotDurationMin,
     ],
+  );
+
+  const hasOpenHours = useMemo(
+    () => bookingDays.some((d) => !d.closed && d.slots.length > 0),
+    [bookingDays],
+  );
+
+  const activeSteps = useMemo<StepKey[]>(() => {
+    const list: StepKey[] = [];
+    if (hasServices) list.push('services');
+    if (hasTeam) list.push('stylist');
+    if (hasOpenHours) list.push('datetime');
+    list.push('details');
+    return list;
+  }, [hasServices, hasTeam, hasOpenHours]);
+
+  const [stepIndex, setStepIndex] = useState(0);
+  const currentStep = activeSteps[Math.min(stepIndex, activeSteps.length - 1)];
+
+  const [selectedStylist, setSelectedStylist] = useState<string>(
+    labels.booking.anyStylistTitle,
   );
 
   const firstOpenDay = useMemo(
@@ -186,9 +192,9 @@ export function BookingSection() {
         salonName: config.identity.name,
         services: selectedServices,
         stylistName: hasTeam ? selectedStylist : labels.booking.anyStylistTitle,
-        dateIso: activeDay?.isoDate ?? '',
-        dateLabel: activeDay?.fullLabel ?? '',
-        timeSlot: selectedSlot,
+        dateIso: hasOpenHours ? (activeDay?.isoDate ?? '') : '',
+        dateLabel: hasOpenHours ? (activeDay?.fullLabel ?? '') : '',
+        timeSlot: hasOpenHours ? selectedSlot : '',
         totalPriceText: totals.totalPriceText,
         totalDurationMin: totals.totalDurationMin,
         customer: {
@@ -688,7 +694,7 @@ export function BookingSection() {
                               </div>
                             ) : null}
 
-                            {activeDay && selectedSlot ? (
+                            {hasOpenHours && activeDay && selectedSlot ? (
                               <div>
                                 <p className="text-xs text-muted">
                                   {labels.booking.summaryDateLabel}
