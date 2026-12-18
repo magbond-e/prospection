@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --theme-bg: 11 10 9;
+    --theme-surface: 21 19 17;
+    --theme-surface-elevated: 30 27 24;
+    --theme-fg: 245 240 230;
+    --theme-muted: 191 181 164;
+    --theme-accent: 212 175 106;
+    --theme-on-accent: 11 10 9;
+    --theme-border: 46 41 35;
+    --font-heading: 'Cormorant Garamond';
+    --font-body: 'DM Sans';
+  }
+
+  html {
+    background-color: rgb(var(--theme-bg));
+    color: rgb(var(--theme-fg));
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--theme-bg));
+    color: rgb(var(--theme-fg));
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgb(var(--theme-accent) / 0.28);
+    color: rgb(var(--theme-fg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--theme-accent));
+    outline-offset: 3px;
+  }
+}
+
+/* Grain éditorial discret sans image externe */
+.editorial-grain {
+  background-image: radial-gradient(rgb(var(--theme-fg) / 0.05) 0.5px, transparent 0.5px);
+  background-size: 18px 18px;
+}
+
+/* Masquage propre de la scrollbar sur les rangées horizontales */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
